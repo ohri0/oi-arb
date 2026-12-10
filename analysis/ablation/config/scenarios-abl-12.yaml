@@ -1,0 +1,15 @@
+# 最小構成の試験: 12 場面
+regimes:
+  - calm
+  - cex-drift
+  - informed-flow
+  - whale
+  - lending-incident
+  - crash
+  - depeg
+  - vuln
+  - spike
+  - depeg-persist
+  - cdp-incident
+  - launch
+seeds: [319]

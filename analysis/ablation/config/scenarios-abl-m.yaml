@@ -1,0 +1,15 @@
+# 最小構成の試験・追加分（Modal、11/30）: 公式 12 レジーム × seed 320/321。roster-abl-v0〜v4 で回す
+regimes:
+  - calm
+  - cex-drift
+  - informed-flow
+  - whale
+  - lending-incident
+  - crash
+  - depeg
+  - vuln
+  - spike
+  - depeg-persist
+  - cdp-incident
+  - launch
+seeds: [320, 321]

@@ -1,0 +1,7 @@
+# 最小構成の試験: 1129 の残り 4 場面（8 場面は matrix-2026-11-28T16-59-03-077Z）
+regimes:
+  - cex-drift
+  - informed-flow
+  - depeg
+  - depeg-persist
+seeds: [319]

@@ -1,0 +1,25 @@
+# 最小構成の試験（2026-11-30）: 入札なし
+agents:
+  - { id: noop, wallet: AUTO, baseline: true }
+  - { id: random, wallet: AUTO }
+  - { id: clean-arb, wallet: AUTO }
+  - { id: cross-venue-arb, wallet: AUTO }
+  - { id: max-profit-arb, wallet: AUTO }
+  - { id: stat-arb, wallet: AUTO }
+  - { id: flash-arb, wallet: AUTO }
+  - { id: liquidator, wallet: AUTO }
+  - { id: exploit-hunter, wallet: AUTO }
+  - { id: discovery-arb, wallet: AUTO }
+  - { id: discovery-arb-verify, wallet: AUTO }
+  - { id: trap-launcher, wallet: AUTO }
+  - { id: launch-sniper, wallet: AUTO, env: { ERIS_AGENT_FROZEN: "1" } }
+  - { id: launch-confirm, wallet: AUTO, env: { ERIS_AGENT_FROZEN: "1" } }
+  - { id: venue-arb, wallet: AUTO, env: { ERIS_AGENT_FROZEN: "1" } }
+  - { id: multi-arb, wallet: AUTO, env: { ERIS_AGENT_FROZEN: "1" } }
+  - { id: adaptive-arb, wallet: AUTO, env: { ERIS_AGENT_FROZEN: "1" } }
+  - { id: rival-tip03, wallet: AUTO, env: { ERIS_AGENT_FROZEN: "1" } }
+  - { id: rival-tip5, wallet: AUTO, env: { ERIS_AGENT_FROZEN: "1" } }
+  - { id: peg-arb, wallet: AUTO, env: { ERIS_AGENT_FROZEN: "1" } }
+  - { id: redemption-arb, wallet: AUTO, env: { ERIS_AGENT_FROZEN: "1" } }
+  - { id: basis-arb, wallet: AUTO, env: { ERIS_AGENT_FROZEN: "1" } }
+  - { id: oi-arb, dir: oi-arb-zip, wallet: AUTO, env: { ERIS_AGENT_FROZEN: "1", ERIS_FORGE_OUT: "/nonexistent-forge-out", OI_ARB_TIP_BID: "0", OI_ARB_SMALL_BID: "0", OI_ARB_SMALL_TIP: "0", OI_ARB_SINGLE_TIP: "0", OI_ARB_BUNDLE_FLOOR: "0", OI_ARB_TIP_AT_CAP: "0", OI_ARB_TIE_BUMP: "0" } }

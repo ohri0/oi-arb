@@ -1,0 +1,15 @@
+calm#116             P     126 T  63.6 rank 1/5 | llm 6 nonNull 0 revLines Counter({'revision declined': 6}) | lat med 23 max 292 ms | to/err {} | openHedge {} unpriced 0 rawTx 0 | tips bid 1 skip 8 | tx 153 rv 5
+cex-drift#116        P    2506 T  56.9 rank 2/5 | llm 6 nonNull 0 revLines Counter({'revision declined': 6}) | lat med 31 max 420 ms | to/err {} | openHedge {} unpriced 0 rawTx 0 | tips bid 2 skip 21 | tx 224 rv 5
+informed-flow#116    P     989 T  60.4 rank 2/5 | llm 6 nonNull 0 revLines Counter({'revision declined': 6}) | lat med 26 max 408 ms | to/err {} | openHedge {} unpriced 0 rawTx 1 | tips bid 1 skip 9 | tx 155 rv 8
+whale#116            P    7941 T  69.8 rank 1/5 | llm 6 nonNull 0 revLines Counter({'revision declined': 6}) | lat med 27 max 415 ms | to/err {} | openHedge {} unpriced 0 rawTx 3 | tips bid 13 skip 2 | tx 196 rv 2
+lending-incident#116 P     284 T  60.1 rank 1/5 | llm 6 nonNull 0 revLines Counter({'revision declined': 6}) | lat med 25 max 400 ms | to/err {} | openHedge {} unpriced 0 rawTx 0 | tips bid 4 skip 2 | tx 162 rv 1
+crash#116            P    1978 T  69.2 rank 1/5 | llm 6 nonNull 0 revLines Counter({'revision declined': 6}) | lat med 24 max 278 ms | to/err {} | openHedge {} unpriced 0 rawTx 0 | tips bid 2 skip 3 | tx 161 rv 16
+depeg#116            P    1365 T  65.4 rank 1/5 | llm 6 nonNull 0 revLines Counter({'revision declined': 6}) | lat med 27 max 419 ms | to/err {} | openHedge {} unpriced 0 rawTx 0 | tips bid 7 skip 29 | tx 249 rv 5
+vuln#116             P     972 T  65.2 rank 1/5 | llm 6 nonNull 0 revLines Counter({'revision declined': 6}) | lat med 47 max 457 ms | to/err {} | openHedge {} unpriced 0 rawTx 0 | tips bid 0 skip 13 | tx 163 rv 1
+spike#116            P    5726 T  62.2 rank 1/5 | llm 6 nonNull 0 revLines Counter({'revision declined': 6}) | lat med 28 max 255 ms | to/err {} | openHedge {} unpriced 0 rawTx 0 | tips bid 1 skip 13 | tx 224 rv 25
+depeg-persist#116    P     736 T  67.4 rank 1/5 | llm 6 nonNull 0 revLines Counter({'revision declined': 6}) | lat med 29 max 457 ms | to/err {} | openHedge {} unpriced 0 rawTx 0 | tips bid 2 skip 8 | tx 190 rv 2
+cdp-incident#116     P    -854 T  52.6 rank 3/5 | llm 6 nonNull 0 revLines Counter({'revision declined': 6}) | lat med 28 max 421 ms | to/err {} | openHedge {} unpriced 0 rawTx 0 | tips bid 4 skip 1 | tx 156 rv 7
+launch#116           P    1248 T  65.3 rank 1/5 | llm 6 nonNull 0 revLines Counter({'revision declined': 6}) | lat med 32 max 222 ms | to/err {} | openHedge {} unpriced 0 rawTx 0 | tips bid 1 skip 6 | tx 203 rv 7
+mean T 63.2; llm calls 72, non-null answers 0
+latency (block head -> first decision record) n=3583 median 29 p99 97 max 457 ms
+prompt chars median 74428 max 79316; output chars median 710 max 1367

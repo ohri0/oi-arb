@@ -1,0 +1,5 @@
+場全体のチップ 225,167 ドル。上位： [('Zastava', 23815), ('Doraking', 21397), ('ActiveTK', 18509), ('biborabo', 17947), ('hir', 14594), ('yuu', 12901)]
+全参加者の α 合計 +819,999（noop 除く 55 体）。チップ / (α 合計 + チップ) = 22%
+oi の 100 gwei 以上の売買：最初のブロック 成功/失敗 28 3 ／ 続きのブロック 6 23
+清算：出した数 上位 [('Noah-Co', 134), ('GopalTalaviya', 121), ('oi', 35), ('blue-eng', 33), ('hir', 33), ('tomoyo-chan', 32), ('Doraking', 29), ('J', 26)]  取れた数 [('biborabo', 10), ('J', 5), ('blue-eng', 3), ('tomoyo-chan', 3), ('ZeroX', 1), ('Doraking', 1), ('roge_mega', 1)]  合計取れた 24
+oi α 52987  順位（α） 5

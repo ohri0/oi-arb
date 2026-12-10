@@ -1,0 +1,102 @@
+区間ごとの α（oi の資産の増え − noop の増え）の上位
+E28 / block 3051–3063: α +7,194
+    suc blk 3057 位置 0/79 exactInputSingle uniswap.swapRouter     tip  300.14 0xb7433140738892c0e5f0e042b5ed2245009da140e05378ee98948a67b7611cf2
+    suc blk 3057 位置 1/79 exchange         curve.pool             tip  300.14 0x2b3a35926f0d61af9f3cffd2f46c2dbb70395556d60347373822b971174e0201
+    rev blk 3058 位置 9/73 (direct)         0xa7d4052a             tip  100.83 0x7492debd9a6bb6cbb51fe9df280fc86754182b28be451038fafbe465ffb86d0f
+    suc blk 3058 位置 67/73 multicall        gmx.ExchangeRouter     tip    0.10 0xaf8fa7fc779fba141c02f849496b5292840317e47ef752c135420e1d850c6f21
+    suc blk 3058 位置 69/73 multicall        gmx.ExchangeRouter     tip    0.10 0xc2a4feaa7cdc0dd4683214d8f230020d7e3f81ecc9e155ffc83ee0035e6f1b1e
+    rev blk 3059 位置 5/68 exchange         curve.pool             tip  300.14 0x6040992e234a57d4d7edf57a8ae19c4f644d3a22532610db8fce3844a39d8efe
+    rev blk 3060 位置 5/72 swap             balancer.vault         tip  300.14 0x00070cd4711e4c6cd5df875ecf228d3db8868dfbcb39c0c2583b3bbf3f85721d
+    suc blk 3060 位置 64/72 multicall        gmx.ExchangeRouter     tip    0.10 0x1bc1de6168ba71964624ff10b8a9ab99e39537ca1b3915f2e68e4338d633c53f
+    suc blk 3061 位置 1/68 swap             balancer.vault         tip  300.14 0x0d849adf90c32d993aaff9b4954108992e7ff2e4ad711be369ee2735d162526e
+    suc blk 3061 位置 65/68 multicall        gmx.ExchangeRouter     tip    0.10 0xcecf8f4adcae3a179370fab172ccd0dc995d95aa5a48a4d0798a1ccb7f32b9cd
+E24 / block 2965–2977: α +5,117
+    suc blk 2965 位置 7/22 exactInputSingle uniswap.swapRouter     tip    0.66 0xb5b0cf29f261b6572d798ed0cb5d20e75ce15024311c5849385a45c037ecb3f7
+    suc blk 2966 位置 31/34 multicall        gmx.ExchangeRouter     tip    0.10 0x8549c1753debdeb3a5542f55d2d8f2b37c2bfaac3a923603246bd3207e56ba34
+    suc blk 2969 位置 0/71 exactInputSingle uniswap.swapRouter     tip  300.14 0x80afac2d711d823a89a74c93445615958c45b553f6e481016b3980a6e0b951be
+    suc blk 2969 位置 1/71 exchange         curve.pool             tip  300.14 0x6f43fd4a6a5e730a501489caff71daf04227e6bbf4c606202741a78cdf0adde7
+    rev blk 2970 位置 4/80 exchange         curve.pool             tip  300.14 0xc18517aef84549ff33a0221f103128018ca1a504e95dee8a35b08c8227d2528a
+    suc blk 2970 位置 70/80 multicall        gmx.ExchangeRouter     tip    0.10 0xbed83dd4600d733f95c51fdb675fe90e6a598fc71de1e311f2e4917308004d8b
+    suc blk 2970 位置 74/80 multicall        gmx.ExchangeRouter     tip    0.10 0xed3bd0163b3642772858e9c293ff801ff580ec69172b511b658643f70ce7d99e
+    suc blk 2971 位置 62/72 supply           aave.Pool              tip    0.10 0x124e68b546e226105f23ffaacb858ae49e0c3a15121d869b4402e9a7db51b961
+    suc blk 2971 位置 64/72 borrow           aave.Pool              tip    0.10 0xa7b9d3b5544abb13e00f02a5e829a54044c6b94d71d58b24b944f0cad4eeea8a
+    rev blk 2972 位置 8/64 (direct)         0x79a4c477             tip   77.29 0x505902fb1cceb66d330bf8496040c3a3b064f9c1bd3e2a528776daeeaaffef2d
+    rev blk 2973 位置 17/66 swap             balancer.vault         tip    4.53 0x8aa32a218d2882577b699db88dd8c77ec02a4094805db4df05146ee2da76b54f
+    suc blk 2973 位置 18/66 exchange         curve.pool             tip    4.53 0xb67e8f6c6ad0f7150436d1b2291cd007d433c92f7856c01a3d0bb68bf7351d1e
+    suc blk 2974 位置 12/60 swap             balancer.vault         tip    4.39 0x7f93c9c1f33ef1b15ca61fd2b60fa0d62254fea800205b7ef336253097cb1d7a
+    suc blk 2975 位置 21/66 swap             balancer.vault         tip    4.39 0xe965836a7208a894e37511e0c8edc6c5741eceeebb3d7b5afc97d0e9bdb6349e
+    suc blk 2976 位置 27/65 exchange         0xc1c2b62b             tip    0.31 0x950a33e7395e8706c70754054c26517882fbc4b4624a8ccea929549498de7b37
+    rev blk 2977 位置 18/56 swap             balancer.vault         tip    4.53 0xa15354b63fc5f5c542d84a2532853bce69c2acc767eaa8fda2e59b945bd4fcd2
+    rev blk 2977 位置 19/56 exactInputSingle uniswap.swapRouter     tip    4.53 0x82ae7719aae9b922bed193453334b8231e6a16cba2bc192fca027470d5021777
+    suc blk 2977 位置 53/56 multicall        gmx.ExchangeRouter     tip    0.10 0x8e2ad524499fd814fab11938278e2c19662a15fb331507b46f7d6bb284ff1762
+E10 / block 3084–3096: α +4,990
+    suc blk 3085 位置 0/78 exactInputSingle uniswap.swapRouter     tip  300.14 0xe0a53f31d0a64cc23ea5df60880005d58019946c90b307bcfebb81ce79c0e3ac
+    suc blk 3085 位置 1/78 swap             balancer.vault         tip  300.14 0x211c63fbf0f15569856570a0850e65032c81ce66fb129832fda8caac82e4dda3
+    rev blk 3086 位置 10/77 (direct)         0x5f83d410             tip   97.55 0x13aa56b583e3249d4400d48c55e7e9df6c968596de5bbbaf62548c7d59069437
+    suc blk 3086 位置 72/77 multicall        gmx.ExchangeRouter     tip    0.10 0x0a183304532a7dd846cdf9ee5fc3612fb72866fc0dbd2b2d0cbd3f4522faa2df
+    suc blk 3086 位置 75/77 multicall        gmx.ExchangeRouter     tip    0.10 0xf3721e22c972bd2f5f33151e7912fff0351aa6ae53f5c251e2c12aa6df1c5c6a
+    suc blk 3087 位置 52/73 supply           aave.Pool              tip    0.10 0xbbd7f859b557cce55375a62a5f493aaa67200703ad36b91fab9d2dfaef5c34a0
+    suc blk 3087 位置 64/73 borrow           aave.Pool              tip    0.10 0x01f8ea9818b0d083046a6ffd59d39efee1c29f26ae14d1e75359781e8ae2d6cc
+    rev blk 3088 位置 4/66 exchange         curve.pool             tip  300.14 0x8ecc9a3abad37e3190a6245f9b2626912d5079151f7024ae0ba1e89ebafbc015
+    rev blk 3089 位置 29/71 swap             balancer.vault         tip    1.63 0x12892a4b24102b7e0c968c6c3e50a9757ebd6e838c55be9829f54b478fbdc111
+    rev blk 3089 位置 30/71 exchange         curve.pool             tip    1.63 0xa23c21d6f9310d34a450cd5c7ab74cdbfcc96058b1aeb9e46afb60cc8ee04f12
+    rev blk 3090 位置 18/51 exchange         curve.pool             tip    1.63 0x77d9a82695294db8780e4d01ef5123e2d21664be931925439cfc32a3c26fffd6
+    suc blk 3095 位置 4/65 exchange         curve.pool             tip   29.84 0x9fcc92617de9566fcbfd6a26081be1e4f0300cdf7933932104cf4fa5b04f6710
+    rev blk 3096 位置 44/55 exactInputSingle uniswap.swapRouter     tip    0.10 0x6a0ac6a74fa4addf0fa7074182112b3d1be3022307ecc15acd9b4ccd07150f42
+    suc blk 3096 位置 48/55 swap             balancer.vault         tip    0.10 0xe63c4130b78e52cf36321c1088dad37e445ae1b1518289cd919f05d3108cc49c
+E16 / block 3019–3031: α +4,926
+    suc blk 3026 位置 0/86 exactInputSingle uniswap.swapRouter     tip  300.14 0x92e75476c61bf801d5297a5eb7c1aa7e4cc9d00ee24afc10c88ccdd54f614ab1
+    suc blk 3026 位置 1/86 exchange         curve.pool             tip  300.14 0x11aef2dd11e654572161ba939d9655394f01828a927cbefcfd63a405bd68925c
+    rev blk 3027 位置 4/73 swap             balancer.vault         tip  300.14 0x028e3804cea44b51f266c11707dd6b3f486ba61e70305ff997af9ef4a26fdbc7
+    suc blk 3027 位置 67/73 multicall        gmx.ExchangeRouter     tip    0.10 0x9aedb6113472f346d33cb03c064d9203651c0176644a382ac6821348bb11e4e5
+    suc blk 3027 位置 69/73 multicall        gmx.ExchangeRouter     tip    0.10 0x97ef68ae53f11729bf6e77b203b3472e38b25c63e23af9e46bffbe06661ba2d2
+    suc blk 3028 位置 65/73 supply           aave.Pool              tip    0.10 0xa56343bfa99029b87f6c6dcebcf5318c9eedc02be3245776e3af9c5b8ec414fd
+    suc blk 3028 位置 66/73 borrow           aave.Pool              tip    0.10 0x567374ab5958a765a05f2c37f39e22d003b9ea2d50c8f7d675407e8a62e37f39
+    rev blk 3029 位置 32/70 exchange         curve.pool             tip    1.70 0xfc714a869094f6f6e205f070681c6ac2acc6f81b5a867ff08777a80bd1ac5aa0
+    suc blk 3029 位置 33/70 exactInputSingle uniswap.swapRouter     tip    1.70 0xd33b2ca6ace69056d44c81ac5650aa4eea965961cf9741ed7ca9efd27fa478de
+    suc blk 3030 位置 26/67 exchange         0xc1c2b62b             tip    1.56 0x068529a9e4603fba1ced96ade4621d4497a24fb1da8467d7cb24526087232f90
+    suc blk 3031 位置 24/58 swap             balancer.vault         tip    1.56 0x727eb7d86c2cbe45fe238ee438fef321f1d36bc006547373a5cbc8c700c1dfbc
+E47 / block 3065–3077: α +4,423
+    suc blk 3075 位置 0/82 exactInputSingle uniswap.swapRouter     tip  300.14 0x6d6efbf8029aac0fb7e614ee98fd13cfa4d26876664b03662ed7a75d729d8f89
+    suc blk 3075 位置 1/82 exchange         curve.pool             tip  300.14 0x867127940810c3e0c91ea782dd2c60ed0a0bf53aa1d474a61d26fff32104fed6
+    rev blk 3076 位置 4/77 exchange         curve.pool             tip  300.14 0x939d848e4ae5b8a308cb393c335175b589c37eab90943036898fd4bbf962f723
+    suc blk 3076 位置 70/77 multicall        gmx.ExchangeRouter     tip    0.10 0xa8f63627c6d3f165ef0454a33afbf368ecf55422e52de54ad399e9134b37467b
+    suc blk 3076 位置 73/77 multicall        gmx.ExchangeRouter     tip    0.10 0x208ddaa67c2e06544b59505da11b4cccd6edaf3123ffbd242288fe2e29b1747d
+    rev blk 3077 位置 8/72 (direct)         0x456c32f9             tip   86.98 0x22d1705b4d5db2f99ee8d2a0077d0226de17eaf287c68e17f00fe16c0241ff39
+E4 / block 3006–3018: α +4,304
+    suc blk 3006 位置 21/27 multicall        gmx.ExchangeRouter     tip    0.10 0xd5d381a0e1628207d00c70b9cf00c993ef660c77b6c39201ad6406bf9b9583f0
+    suc blk 3012 位置 0/74 exchange         curve.pool             tip  116.22 0x9efe08383755a61feb5f5bb3949cefbb8f375ffe500bcb20e792e83140ed9e9a
+    suc blk 3013 位置 0/109 swap             balancer.vault         tip  300.14 0xe2a0feb3722677e1743d71162af1487ad202457d33654d1ac943e22328c243db
+    rev blk 3013 位置 19/109 liquidationCall  aave.Pool              tip   94.76 0xc0e28613e2cd8c4b068ac10535d23c4027f169f0f3ac8acbae795bee58ee2291
+    rev blk 3013 位置 21/109 liquidationCall  aave.Pool              tip   84.78 0x28aa46aec0b0931474184d6c9f2ce055c63617adcca99e7dab49be124d38167a
+    rev blk 3013 位置 38/109 batchLiquidateTroves liquity.troveManager   tip   42.19 0x28a2fe8a3107f49fcf2289f5e8daace0dd9e7f138610071bfe7426acbb36d28b
+    rev blk 3014 位置 7/84 exchange         curve.pool             tip   53.32 0x5aa4e1b5ec0779e16bf79326dd203ab704e8a13ef1cb493ee1be0dd1879c3482
+    rev blk 3015 位置 4/76 exactInputSingle uniswap.swapRouter     tip   53.32 0x4d218ccb09d4e240143aa6a5ff8b258a7af0d6967929ccffca0094a202bea275
+    rev blk 3016 位置 13/68 exactInputSingle uniswap.swapRouter     tip   91.97 0x135986814c75db70525c7bdd98d5fed87ce863086b1859262a6aba7876570405
+    rev blk 3016 位置 14/68 exchange         curve.pool             tip   91.97 0xdd993409fb9ef6dce8331713a943b2ba4fd9521099c04fe9e3180545b16e14a1
+    rev blk 3017 位置 7/55 exactInputSingle uniswap.swapRouter     tip   38.03 0x64a5cd2102a883285867fb93191f95c87a40151568f893e3bc0991ba38c838b1
+E35 / block 3042–3054: α +3,935
+    suc blk 3048 位置 0/69 exactInputSingle uniswap.swapRouter     tip  300.14 0x0b9ebe5bbd9a8593e2ef6ebaf35ef5cdc3ea7c34783fce3b59fb6f00482184ef
+    suc blk 3048 位置 1/69 exchange         curve.pool             tip  300.14 0x66f7aa0bfde8f786ce29be45a93b7b8c8e8e7fa28d9dcedaa6b01a5d63cec796
+    rev blk 3049 位置 9/74 (direct)         0xd0423a0d             tip  171.62 0x9c60e3c3881dff2c8d79190f536d2ca021ae97da2cc91305200f789f7e2cf942
+    suc blk 3049 位置 67/74 multicall        gmx.ExchangeRouter     tip    0.10 0x409a3b78207df13ddecfe683895916ef5c07177f81e033e59ec066a827e8f2b7
+    rev blk 3050 位置 6/64 exchange         curve.pool             tip  300.14 0x491093468a1e7d3a3c9474506d78a93b849e1c246b4bdce4d17d90f835bf6933
+    rev blk 3051 位置 7/66 swap             balancer.vault         tip  300.14 0xa86a528637172ea1376632c30e82819e4f8f1476031e28e05d39600f766757f3
+    suc blk 3052 位置 31/69 exactInputSingle uniswap.swapRouter     tip    0.31 0x1b42ba13212f04991603d6a362e038180dc5215f05cc7ce771f271a6f5be3356
+    rev blk 3053 位置 15/55 exchange         curve.pool             tip   11.46 0x12ddabdf9c5f043fc0bc356ba2ebed67135b7d2c31ea64b72feda9e95139dc7b
+    rev blk 3053 位置 16/55 swap             balancer.vault         tip   11.46 0x21e87f5db81bbf92b7e0ac7c3dfdbd19ee3d73119f9d4db7b371aaa3e9e7e3a8
+    suc blk 3054 位置 26/55 exactInputSingle uniswap.swapRouter     tip    0.31 0x234c12c040070fc1e4abe6b9f8653a4aae75114f39a662f7330083d14b07ae2f
+E41 / block 2945–2957: α +3,221
+    suc blk 2945 位置 14/22 multicall        gmx.ExchangeRouter     tip    0.10 0xac2500f0f61bcef892d76831dcafc7bc20d25d360597b8463a4cad6b401b074a
+E60 / block 2871–2883: α +3,041
+    suc blk 2871 位置 18/23 multicall        gmx.ExchangeRouter     tip    0.10 0x3a7e8c74131557ebb6f88a238268458e3757a23fabd71ac3089116c08d4e6a3d
+E16 / block 3079–3091: α +2,912
+    suc blk 3091 位置 0/73 exactInputSingle uniswap.swapRouter     tip  300.14 0x1743844137e66fe8a849bddc2a84c11dfa463ebd9a58ab76ed40484e7280c9b4
+    suc blk 3091 位置 1/73 exchange         curve.pool             tip  300.14 0xf016047fed17f7e4b44f1d24662a98d509dfe54b69eb99e12e3a53f35ace842d
+
+下位（いちばん減った区間）
+E29 / block 2775–2787: α -2,270
+E40 / block 2917–2929: α -2,602
+E4 / block 2994–3006: α -2,952
+E60 / block 2859–2871: α -3,037
+E41 / block 2933–2945: α -3,228

@@ -1,0 +1,222 @@
+--- local-test/reports/2026-10-28-tip-bidding/code/1028b/agent.ts	2026-11-02 20:40:52
++++ local-test/reports/2026-10-28-tip-bidding/code/1029/agent.ts	2026-11-02 20:40:52
+@@ -47,9 +47,14 @@
+  *      By default (since 2026-10-27; OI_ARB_BIG_FLASH=0 turns it off) the contract is used for big flash
+  *      pairs only: the bundle as before, and a flash loan when its quote clears
+  *      OI_ARB_BIG_FLASH_MIN_USDC (500 by default).
++ *   f) Tip bidding (default since 2026-10-28; OI_ARB_TIP_BID=0 turns it off). On a wide spread the
++ *      pair and the flash call bid just over the competitors' swap tips, under a cap: 5% of the expected
++ *      profit, 5 gwei, 0.05 ETH per epoch. See TIP_*.
+  */
+ import type { AgentAction, AgentContext, AgentObservation } from "@eris/sdk";
+ import { marketViews, type MarketView } from "../lib/markets.js";
++import { BALANCER, UNISWAP } from "@eris/sdk/constants.js";
++import { marketFor } from "@eris/sdk/markets.js";
+ import { pairContract, planAtomicPair } from "./pairArb.js";
+ 
+ // Profitability margin (bps). 2-leg trades only when spread exceeds "both venue fees + this", and single-leg
+@@ -170,6 +175,29 @@
+ const BIG_FLASH_MIN_SPREAD_BPS = Number(process.env.OI_ARB_BIG_FLASH_MIN_SPREAD_BPS ?? "400");
+ const SHIPPED_RUNTIME = typeof process !== "undefined";
+ 
++// (f) Tip bidding (default since 2026-10-28; OI_ARB_TIP_BID=0 turns it off). Within a block txs are
++// ordered by tip, equal tips by arrival. Every agent at seed 112 sent 0.1 gwei and the informed flow
++// 0.15-0.2, so a bundle landed behind the flow and level with the other arbs. On a wide spread the pair
++// and the flash call bid just over the highest tip other senders put on venue swaps, never under
++// TIP_FLOOR_WEI (ahead of the flow). obs.competition is not used: its maximum is the GMX keeper's 50 gwei
++// in ~60% of blocks. THE CAP: tip x gas <= TIP_MAX_FRAC of the expected profit, never above TIP_ABS_CAP_WEI,
++// and no more than TIP_EPOCH_BUDGET_WEI over the epoch. When the competitors are above the cap the
++// default fee goes out instead: paying more and still landing behind is the worst case.
++const TIP_BID = process.env.OI_ARB_TIP_BID !== "0";
++const TIP_MAX_FRAC = Number(process.env.OI_ARB_TIP_MAX_FRAC ?? "0.05");
++const TIP_MIN_SPREAD_BPS = Number(process.env.OI_ARB_TIP_MIN_SPREAD_BPS ?? "150");
++const TIP_ABS_CAP_WEI = 5_000_000_000n;
++const TIP_EPOCH_BUDGET_WEI = 50_000_000_000_000_000n;
++const TIP_FLOOR_WEI = 210_000_000n;
++const TIP_STEP_WEI = 10_000_000n;
++// Gas the tip is paid on: two legs of ~134k, the flash call ~410k (seeds 109-113), with some room.
++const TIP_BUNDLE_GAS = 300_000n;
++const TIP_FLASH_GAS = 450_000n;
++// Competitor tips come from the last TIP_WINDOW blocks read, and only from swaps (Uniswap
++// exactInputSingle, Balancer swap, Curve exchange) on the venues this agent trades on.
++const TIP_WINDOW = 10;
++const SWAP_SELECTORS = new Set(["0x414bf389", "0x52bbbe29", "0x3df02124", "0x5b41b908"]);
++
+ type InventoryMode = "cap" | "rebalance";
+ const INVENTORY_MODE: InventoryMode =
+   process.env.OI_ARB_INVENTORY_MODE === "cap" ? "cap" : "rebalance";
+@@ -189,6 +217,7 @@
+   rich: MarketView["venues"][number];
+   usdcIn: bigint;
+   baseSell: bigint;
++  netEdge: number;
+ };
+ 
+ type SingleLeg = {
+@@ -221,8 +250,89 @@
+   if (hist.length === 0 || hist[hist.length - 1].round < round) hist.push({ round, fair });
+   while (hist.length > FAST_LOOKBACK_BLOCKS + 2) hist.shift();
+   fairHistory.set(base, hist);
++}
++
++// ---- (f) tip bidding ----
++
++// Highest competitor swap tip per block read, newest last. Read off the hot path: the block is fetched
++// without awaiting it, and only in blocks where no bid goes out, so it never delays a bid (a quote's 10-20
++// ms already cost blocks at seed 112). In a run of bid blocks the last values read are used.
++const tipSeen: Array<{ block: bigint; maxWei: bigint }> = [];
++let tipFetching = false;
++// Tips sent this epoch (gas estimate x tip), against TIP_EPOCH_BUDGET_WEI.
++let tipSpentWei = 0n;
++
++function venueTargets(views: MarketView[]): Set<string> {
++  const targets = new Set([UNISWAP.swapRouter.toLowerCase(), BALANCER.vault.toLowerCase()]);
++  for (const view of views) {
++    const pool = marketFor("curve", view.base)?.curve?.pool;
++    if (pool) targets.add(pool.toLowerCase());
++  }
++  return targets;
+ }
+ 
++function readCompetitorTips(obs: AgentObservation, ctx: AgentContext, views: MarketView[]): void {
++  const block = BigInt(obs.blockNumber);
++  if (tipFetching || tipSeen.some((t) => t.block === block)) return;
++  tipFetching = true;
++  const self = obs.agentAddress.toLowerCase();
++  const targets = venueTargets(views);
++  ctx.publicClient
++    .getBlock({ blockNumber: block, includeTransactions: true })
++    .then((b) => {
++      let maxWei = 0n;
++      for (const tx of b.transactions) {
++        if (typeof tx === "string" || !tx.to || tx.from.toLowerCase() === self) continue;
++        if (!targets.has(tx.to.toLowerCase()) || !SWAP_SELECTORS.has(tx.input.slice(0, 10))) continue;
++        const tip = tx.maxPriorityFeePerGas ?? tx.gasPrice ?? 0n;
++        if (tip > maxWei) maxWei = tip;
++      }
++      tipSeen.push({ block, maxWei });
++      while (tipSeen.length > TIP_WINDOW) tipSeen.shift();
++    })
++    .catch(() => undefined)
++    .finally(() => {
++      tipFetching = false;
++    });
++}
++
++// The tip for one pair: `fee` (the default) unless the spread is wide enough and a bid that beats the
++// competitors fits under the cap and the epoch budget.
++function tipFor(
++  obs: AgentObservation,
++  fee: string,
++  spreadBps: number,
++  expectedUsd: number,
++  gas: bigint,
++): { fee: string; log?: Record<string, unknown> } {
++  if (!TIP_BID || spreadBps < TIP_MIN_SPREAD_BPS) return { fee };
++  const base = BigInt(fee);
++  const competitorWei = tipSeen.reduce((m, t) => (t.maxWei > m ? t.maxWei : m), 0n);
++  const want = competitorWei + TIP_STEP_WEI > TIP_FLOOR_WEI ? competitorWei + TIP_STEP_WEI : TIP_FLOOR_WEI;
++  const ethUsd = obs.fairPriceUsdcPerWeth;
++  const byProfit =
++    expectedUsd > 0 && ethUsd > 0
++      ? BigInt(Math.floor(((expectedUsd * TIP_MAX_FRAC) / ethUsd / Number(gas)) * 1e18))
++      : 0n;
++  const capWei = byProfit < TIP_ABS_CAP_WEI ? byProfit : TIP_ABS_CAP_WEI;
++  const log: Record<string, unknown> = {
++    spreadBps: Math.round(spreadBps),
++    expectedUsd: Math.round(expectedUsd),
++    competitorGwei: Number(competitorWei) / 1e9,
++    capGwei: Number(capWei) / 1e9,
++    seenBlocks: tipSeen.length,
++  };
++  let bid = base;
++  if (want <= base) log.skip = "default already ahead";
++  else if (want > capWei) log.skip = "over the cap";
++  else if (tipSpentWei + want * gas > TIP_EPOCH_BUDGET_WEI) log.skip = "epoch budget spent";
++  else bid = want;
++  if (bid !== base) tipSpentWei += bid * gas;
++  log.bidGwei = Number(bid) / 1e9;
++  log.spentEth = Number(tipSpentWei) / 1e18;
++  return { fee: bid.toString(), log };
++}
++
+ // ---- (d) GMX hedge ----
+ 
+ // A sent order that has not shown up in the observation yet, per base. Kept on globalThis so that it lives
+@@ -510,8 +620,10 @@
+     const baseSell = floatToBase(boughtBase * 0.98, view.baseDecimals);
+     if (baseSell <= 0n) continue;
+     if (!bestTwo || spread > bestTwo.spread)
+-      bestTwo = { base: view.base, spread, cheap, rich, usdcIn, baseSell };
++      bestTwo = { base: view.base, spread, cheap, rich, usdcIn, baseSell, netEdge };
+   }
++  // (f) competitor tips are read only in blocks that place no bid
++  if (TIP_BID && ctx && !(bestTwo && bestTwo.spread * 10000 >= TIP_MIN_SPREAD_BPS)) readCompetitorTips(obs, ctx, views);
+ 
+   if (bestTwo && pairAddress && ctx && (!BIG_FLASH || bestTwo.spread * 10000 >= BIG_FLASH_MIN_SPREAD_BPS)) {
+     // (e) one transaction that reverts unless it makes money; when its quote does not, no pair at all
+@@ -533,11 +645,20 @@
+       reason: plan.action ? "pair atomic" : plan.bundle ? "pair as bundle" : "pair atomic skipped",
+       state: { pair: plan.state },
+     });
+-    if (plan.action) return plan.action;
++    if (plan.action) {
++      const net = (plan.state.flashBest as { netAfterPremium?: number } | undefined)?.netAfterPremium ?? 0;
++      const tip = tipFor(obs, fee, bestTwo.spread * 10000, net, TIP_FLASH_GAS);
++      if (tip.log) ctx.log({ round: obs.round, reason: "tip bid", state: { tip: { ...tip.log, kind: "flash" } } });
++      return { ...plan.action, maxPriorityFeePerGasWei: tip.fee };
++    }
+     if (!plan.bundle) bestTwo = null;
+   }
+ 
+   if (bestTwo) {
++    // (f) expected profit: the buy leg's size times the net edge over both fees and the margin
++    const expectedUsd = (Number(bestTwo.usdcIn) / 1e6) * bestTwo.netEdge;
++    const tip = tipFor(obs, fee, bestTwo.spread * 10000, expectedUsd, TIP_BUNDLE_GAS);
++    if (tip.log && ctx) ctx.log({ round: obs.round, reason: "tip bid", state: { tip: { ...tip.log, kind: "bundle" } } });
+     const withBase = (a: Record<string, unknown>): Record<string, unknown> =>
+       bestTwo!.base === "WETH" ? a : { ...a, base: bestTwo!.base };
+     const bundle = {
+@@ -556,7 +677,7 @@
+           slippageBps: LEG_SLIPPAGE_BPS,
+         }),
+       ],
+-      maxPriorityFeePerGasWei: fee,
++      maxPriorityFeePerGasWei: tip.fee,
+     };
+     return bundle;
+   }
+--- local-test/reports/2026-10-28-tip-bidding/code/1028b/prompt.md	2026-11-02 20:40:52
++++ local-test/reports/2026-10-28-tip-bidding/code/1029/prompt.md	2026-11-02 20:40:52
+@@ -64,6 +64,14 @@
+   in any revision you write, `ATOMIC_PAIR`, `FLASH_PAIR` and `BIG_FLASH` are `false`, nothing from `pairArb.ts` is used,
+   and the pair goes out as the 2-leg `bundle` exactly as the code builds it. That is the designed fallback,
+   not a loss of function. `pair contract` / `pair atomic` lines in the decisions are this part's state.
++- **(f) Tip bidding** (`TIP_BID`, `tipFor`, `readCompetitorTips`; on by default).
++  Within a block transactions are ordered by tip, equal tips by arrival. When the venue spread is at least
++  `TIP_MIN_SPREAD_BPS`, the pair (bundle or flash call) bids `TIP_STEP_WEI` over the highest tip other
++  senders put on venue swaps in the last `TIP_WINDOW` blocks read, and never under `TIP_FLOOR_WEI`.
++  **The cap is fixed**: tip × gas never above `TIP_MAX_FRAC` of the expected profit, never above
++  `TIP_ABS_CAP_WEI`, and never more than `TIP_EPOCH_BUDGET_WEI` over the epoch; when the bid that wins does
++  not fit, the default fee goes out. `tip bid` lines in the decisions are its state (`competitorGwei`,
++  `capGwei`, `bidGwei`, `spentEth`, `skip`).
+ 
+ ## Three rules that override everything below
+ 
+@@ -95,8 +103,15 @@
+      `FAST_LOOKBACK_BLOCKS`, `END_QUIET_BLOCKS`, `REBALANCE_MIN_DRIFT_FRAC`, `BIG_GAP_BPS`,
+      `HEDGE_END_BLOCKS`, `HEDGE_LAST_OPEN_BLOCKS`, `HEDGE_PENDING_TTL_BLOCKS` or `HEDGE_MIN_ETH_WEI`.
+      Leave `HEDGE_OPEN_USD`, `HEDGE_CLOSE_USD` and `HEDGE_STEP_USD` as they are.
++   - **Do not change the tip cap.** Keep the formula in `tipFor` as it is: tip × gas ≤ `TIP_MAX_FRAC` × the
++     expected profit, ≤ `TIP_ABS_CAP_WEI`, and the epoch total ≤ `TIP_EPOCH_BUDGET_WEI`, with the default fee
++     whenever the winning bid does not fit. Do not raise `TIP_MAX_FRAC`, `TIP_ABS_CAP_WEI`,
++     `TIP_EPOCH_BUDGET_WEI`, `TIP_FLOOR_WEI`, `TIP_STEP_WEI` or the expected profit it is given, do not lower
++     `TIP_MIN_SPREAD_BPS`, `TIP_BUNDLE_GAS` or `TIP_FLASH_GAS`, and never set `maxPriorityFeePerGasWei`
++     above `obs.limits.defaultPriorityFeePerGasWei` anywhere else. Never use `obs.competition` for the tip.
++     `TIP_BID` may go from true to false, never back.
+    - Keep the gate, the band, the endgame, the hedge's close-out before the end and the balance checks.
+-     Keep `INVENTORY_MODE`, `GATE_BUNDLES`, `BIG_GAP_BYPASS` and `GMX_HEDGE` as they are written in the
++     Keep `INVENTORY_MODE`, `GATE_BUNDLES`, `BIG_GAP_BYPASS`, `GMX_HEDGE` and `TIP_BID` as they are written in the
+      code (`process` is not available to you, so write the values they hold now as literals).
+      `GATE_BUNDLES` may go from false to true, never back. `BIG_GAP_BYPASS` and `GMX_HEDGE` may go from
+      true to false, never back; with `GMX_HEDGE` false, `hedgeOrders` must still close what is open.

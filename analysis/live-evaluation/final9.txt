@@ -1,0 +1,53 @@
+== b 正確な採点し直し（全員の平均と標準偏差を計算し直す）
+再現：oi 53.0122  公式 53.01
+  失敗した高い入札と清算をやめる（計 +2,628）：53.21（6 位）
+  revert のチップを全部なくす（計 +5,493）：53.67（6 位）
+  荒れの小さい 30 本で +200（計 +6,000）：55.47（5 位）
+  荒れの小さい 30 本で +400（計 +12,000）：57.87（4 位）
+  荒れの大きい 30 本で +1000（計 +30,000）：55.89（5 位）
+  荒れの大きい 30 本で +2000（計 +60,000）：58.67（4 位）
+== c 上位 5 体との点差の分解（重みつき）
+  ActiveTK       差 +37.77 = 荒れの小さい 30 本 +20.40 ＋ 大きい 30 本 +17.37（小さい側の割合 54%）
+  GopalTalaviya  差 +11.23 = 荒れの小さい 30 本  +0.65 ＋ 大きい 30 本 +10.58（小さい側の割合 6%）
+  Zastava        差  +6.25 = 荒れの小さい 30 本  +5.17 ＋ 大きい 30 本  +1.08（小さい側の割合 83%）
+  heicho         差  +4.08 = 荒れの小さい 30 本  -1.43 ＋ 大きい 30 本  +5.52（小さい側の割合 -35%）
+  Tomato         差  +1.56 = 荒れの小さい 30 本  +2.13 ＋ 大きい 30 本  -0.57（小さい側の割合 136%）
+== a 清算 / d 最初のブロック / e 自前契約
+  清算：出された 619 件、成功 31 件（revert 95.0%）。DEX の売買（swap・exactInputSingle・exchange）の revert 29.4%（28612/97341）
+  aave: 枠 13、競った体数 15〜17、勝った入札 115.8〜823.2、oi 79.8〜106.6、順番 3〜7、2 件以上成功した枠 2
+  liquity: 枠 9、競った体数 11〜13、勝った入札 50.1〜180.0、oi 41.3〜47.4、順番 5〜9、2 件以上成功した枠 8
+  全 22 枠：順番 中央 6.0（3〜9）、競った体数 11〜17、2 件以上成功 10
+    E3 / block 3069 aave oi 92.7 順番 3/16 成功 [('biborabo', 130.8, 'liquidationCall'), ('blue-eng', 115.8, 'liquidationCall')]
+    E3 / block 3069 liquity oi 41.3 順番 6/13 成功 [('J', 65.8, 'batchLiquidateTroves'), ('tomoyo-chan', 61.9, 'batchLiquidateTroves')]
+    E4 / block 3013 aave oi 94.8 順番 6/17 成功 [('biborabo', 203.6, 'liquidationCall')]
+    E4 / block 3013 liquity oi 42.2 順番 9/12 成功 [('Transa9ti0n', 164.5, 'liquidate'), ('ZeroX', 116.2, 'liquidateTroves')]
+    E8 / block 3066 aave oi 97.3 順番 3/16 成功 [('biborabo', 164.7, 'liquidationCall')]
+    E11 / block 3171 aave oi 92.1 順番 4/16 成功 [('tomoyo-chan', 118.3, 'liquidationCall')]
+    E18 / block 3090 aave oi 94.3 順番 6/16 成功 [('biborabo', 204.6, 'liquidationCall')]
+    E18 / block 3090 liquity oi 42.0 順番 6/11 成功 [('Transa9ti0n', 164.7, 'liquidate'), ('Doraking', 50.3, 'liquidateTroves')]
+    E27 / block 3009 aave oi 94.2 順番 4/16 成功 [('biborabo', 243.2, 'liquidationCall')]
+    E27 / block 3009 liquity oi 41.9 順番 5/11 成功 [('Transa9ti0n', 162.4, 'liquidate'), ('roge_mega', 50.1, 'liquidateTroves')]
+    E29 / block 2924 aave oi 92.9 順番 4/17 成功 [('biborabo', 173.7, 'liquidationCall'), ('blue-eng', 116.1, 'liquidationCall')]
+    E29 / block 2924 liquity oi 41.4 順番 6/11 成功 [('Transa9ti0n', 163.6, 'liquidate'), ('J', 65.9, 'batchLiquidateTroves')]
+    E30 / block 3069 aave oi 106.6 順番 3/16 成功 [('biborabo', 823.2, 'liquidationCall')]
+    E30 / block 3069 liquity oi 47.4 順番 7/12 成功 [('blue-eng', 180.0, 'liquidateTroves')]
+    E32 / block 2981 aave oi 79.8 順番 5/17 成功 []
+    E37 / block 3087 aave oi 96.8 順番 6/17 成功 [('biborabo', 492.0, 'liquidationCall')]
+    E37 / block 3087 liquity oi 43.1 順番 7/11 成功 [('Transa9ti0n', 170.5, 'liquidate'), ('J', 68.0, 'batchLiquidateTroves')]
+    E40 / block 3098 aave oi 81.6 順番 7/17 成功 [('biborabo', 202.2, 'liquidationCall')]
+    E40 / block 3098 liquity oi 41.7 順番 8/12 成功 [('Transa9ti0n', 166.3, 'liquidate'), ('J', 66.3, 'batchLiquidateTroves')]
+    E50 / block 2965 aave oi 96.6 順番 4/17 成功 [('biborabo', 278.3, 'liquidationCall')]
+    E50 / block 2965 liquity oi 43.0 順番 6/11 成功 [('Transa9ti0n', 167.2, 'liquidate'), ('J', 67.8, 'batchLiquidateTroves')]
+    E52 / block 3055 aave oi 92.1 順番 3/15 成功 [('tomoyo-chan', 118.2, 'liquidationCall')]
+  最初のブロック 23 個：相手の最高入札 中央 101.4（36.0〜897.1）、24 gwei 以上 23、100 gwei 未満 11、300 gwei 以上 5
+  oi の自前契約（oi しか呼ばない先）: {('(direct)', 'reverted'): 32, ('(direct)', 'success'): 12}  合計 44  revert 32
+== f noop の T（各エポックの平均と標準偏差から）
+  oi のもうけが ±300 未満の 40 本で noop の平均 T 49.52（oi 49.66）／荒れの小さい 30 本で noop 49.99（oi 52.03、Tomato 56.37、Zastava 62.47、J 49.51）
+== h P と超過損益
+  E28：P(oi) +17,189、P(noop) +8,982、超過 +8,207
+  6 本: P 合計 oi +67,897・ActiveTK +153,144（比 2.26）／超過 oi +31,580・ActiveTK +116,827（比 3.70）
+  16 本: P 合計 oi +78,476・ActiveTK +212,232（比 2.70）／超過 oi +49,399・ActiveTK +183,155（比 3.71）
+  全 60 本: P 合計 oi +72,098・ActiveTK +338,276（比 4.69）／超過 oi +52,987・ActiveTK +319,165（比 6.02）
+== l プラスの参加者の取り分
+  プラス 29 体 合計 +1,099,802、マイナス 24 体 合計 -279,803、ちょうど 0 2 体。4 体 +578,368 はプラスの合計の 52.6%、全体の 70.5%
+  heicho・Zastava の 1 エポックの取引 中央: 19.5 29.0
